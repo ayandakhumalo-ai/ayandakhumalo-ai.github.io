@@ -41,6 +41,10 @@
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">View Projects</a>
         <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <a href="assets/Ayanda_Khumalo_CV.pdf" download="Ayanda_Khumalo_CV.pdf" class="btn btn-soft btn-download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
       </div>
       <div class="hero-socials">
         <a href="https://github.com/ayandakhumalo-ai" target="_blank" rel="noopener" aria-label="GitHub">
@@ -55,24 +59,16 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="code-card">
-        <div class="code-dots"><span></span><span></span><span></span></div>
-        <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
-<span class="kw">import</span> xgboost <span class="kw">as</span> xgb
-
-<span class="cm"># Train churn propensity model</span>
-model = xgb.XGBClassifier(
-  n_estimators=<span class="num">200</span>,
-  max_depth=<span class="num">5</span>,
-  learning_rate=<span class="num">0.05</span>
-)
-model.fit(X_train, y_train)
-
-<span class="cm"># ROC-AUC → 0.91</span>
-auc = roc_auc_score(y_test,
-        model.predict_proba(X_test)[:,<span class="num">1</span>])
-<span class="fn">print</span>(<span class="str">f"AUC: {auc:.3f}"</span>)
-</code></pre>
+      <div class="photo-wrapper">
+        <div class="photo-ring"></div>
+        <div class="photo-circle">
+          <img src="assets/profile.jpg" alt="Ayanda Blessing Khumalo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="photo-initials">AK</span>
+        </div>
+        <div class="photo-badge">
+          <span class="photo-badge-dot"></span>
+          <span class="photo-badge-text">Open to opportunities</span>
+        </div>
       </div>
     </div>
   </section>
