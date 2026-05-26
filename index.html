@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayanda Blessing Khumalo | Data Scientist</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <span class="nav-logo">AK</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-greeting">Hi, I'm</p>
+      <h1 class="hero-name">Ayanda Blessing<br /><span class="accent">Khumalo</span></h1>
+      <p class="hero-title">
+        <span class="typed-text" id="typed"></span><span class="cursor">|</span>
+      </p>
+      <p class="hero-bio">
+        Data Science MSc student at AIMS Cameroon, with a BSc in Mathematics &amp; Physics.
+        I turn raw data into actionable decisions — from ETL pipelines to ML models to interactive dashboards.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/ayandakhumalo-ai" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/ayanda-khumalo-7757b627a" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="mailto:ayanda.khumalo@aims-cameroon.org" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-card">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> xgboost <span class="kw">as</span> xgb
+
+<span class="cm"># Train churn propensity model</span>
+model = xgb.XGBClassifier(
+  n_estimators=<span class="num">200</span>,
+  max_depth=<span class="num">5</span>,
+  learning_rate=<span class="num">0.05</span>
+)
+model.fit(X_train, y_train)
+
+<span class="cm"># ROC-AUC → 0.91</span>
+auc = roc_auc_score(y_test,
+        model.predict_proba(X_test)[:,<span class="num">1</span>])
+<span class="fn">print</span>(<span class="str">f"AUC: {auc:.3f}"</span>)
+</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm an action-oriented data scientist with a strong foundation in mathematics and physics,
+            currently deepening my expertise through a Cooperative Education MSc in Data Science at
+            <strong>AIMS Cameroon</strong>.
+          </p>
+          <p>
+            My work sits at the intersection of rigorous statistical analysis and practical business
+            impact — building end-to-end pipelines that go from raw, messy data to insights that
+            drive real decisions. I've applied this across financial modelling, IoT monitoring, and
+            customer analytics.
+          </p>
+          <p>
+            Outside of data, I've led academic initiatives as <strong>Physics Society President</strong>
+            at UNESWA, won a <strong>$2,000 prize at a business hackathon</strong>, and earned a
+            competitive <strong>DataCamp scholarship</strong>.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">ML Models in Production</span></div>
+          <div class="stat-card"><span class="stat-num">3</span><span class="stat-label">Shipped Projects</span></div>
+          <div class="stat-card"><span class="stat-num">$2K</span><span class="stat-label">Hackathon Prize Won</span></div>
+          <div class="stat-card"><span class="stat-num">MSc</span><span class="stat-label">Data Science (In Progress)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3>Languages &amp; Libraries</h3>
+          <div class="skill-tags">
+            <span class="tag tag-primary">Python</span>
+            <span class="tag tag-primary">R</span>
+            <span class="tag tag-primary">Pandas</span>
+            <span class="tag tag-primary">NumPy</span>
+            <span class="tag tag-primary">scikit-learn</span>
+            <span class="tag tag-primary">XGBoost</span>
+            <span class="tag tag-primary">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Machine Learning</h3>
+          <div class="skill-tags">
+            <span class="tag tag-secondary">Supervised Learning</span>
+            <span class="tag tag-secondary">Feature Engineering</span>
+            <span class="tag tag-secondary">NLP / TF-IDF</span>
+            <span class="tag tag-secondary">Credit Scoring</span>
+            <span class="tag tag-secondary">Churn Modelling</span>
+            <span class="tag tag-secondary">Predictive Modelling</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Data &amp; Reporting Tools</h3>
+          <div class="skill-tags">
+            <span class="tag tag-tertiary">Power BI</span>
+            <span class="tag tag-tertiary">Streamlit</span>
+            <span class="tag tag-tertiary">Plotly</span>
+            <span class="tag tag-tertiary">Microsoft Excel</span>
+            <span class="tag tag-tertiary">Tableau</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Engineering &amp; Cloud</h3>
+          <div class="skill-tags">
+            <span class="tag tag-accent">ETL Pipelines</span>
+            <span class="tag tag-accent">Git / GitHub</span>
+            <span class="tag tag-accent">AWS Cloud</span>
+            <span class="tag tag-accent">Parquet / SQL DBs</span>
+            <span class="tag tag-accent">Agile / Scrum</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+
+        <!-- Project 1 – Churn & Credit Risk -->
+        <div class="project-card featured">
+          <div class="project-badge">Featured</div>
+          <div class="project-header">
+            <div class="project-icon">📊</div>
+            <div class="project-links">
+              <a href="https://github.com/ayandakhumalo-ai/customer-churn-credit-risk-dashboard" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                Code
+              </a>
+              <a href="https://ayandakhumalo-ai-customer-churn-credit-risk-dashboard-dashboa-cwmpoo.streamlit.app" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M14 3v2H4v13h13v-3h2v5H2V3h12zm7 0v8h-2V6.413l-9.293 9.294-1.414-1.414L17.585 5H13V3h8z"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+          <h3>Customer Churn &amp; Credit Risk Dashboard</h3>
+          <p>
+            End-to-end data science pipeline for a digital bank: ETL on 10,000 synthetic
+            customers + 5,000 support chat logs, NLP sentiment scoring, churn propensity
+            and credit risk modelling (XGBoost ROC-AUC 0.91), and a 3-page interactive
+            Streamlit dashboard with Plotly visualisations.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>XGBoost</span><span>NLP</span>
+            <span>Streamlit</span><span>Plotly</span><span>ETL</span>
+          </div>
+        </div>
+
+        <!-- Project 2 – IoT -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon">🌡️</div>
+          </div>
+          <h3>IoT Data Monitoring System</h3>
+          <p>
+            Designed an automated system to capture real-time environmental data and
+            implemented continuous data visualisation via a cloud platform using Python.
+            Monitors key environmental metrics with automated alerting.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>IoT</span><span>Cloud</span><span>Data Visualisation</span>
+          </div>
+        </div>
+
+        <!-- Project 3 – Agile Task Board -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon">📋</div>
+          </div>
+          <h3>Team Task Management Board</h3>
+          <p>
+            Collaborated in a team to design a full-stack web application for workflow
+            visualisation. Built using Agile methodology with Git/GitHub version control,
+            delivered within a strict 4-week deadline.
+          </p>
+          <div class="project-tags">
+            <span>Full-Stack</span><span>Agile</span><span>Git</span><span>Team Collaboration</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDUCATION ── -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">Aug 2025 – Present</span>
+              <span class="timeline-location">Cameroon</span>
+            </div>
+            <h3>Cooperative Education MSc — Data Science</h3>
+            <p class="timeline-org">African Institute for Mathematical Sciences (AIMS Cameroon)</p>
+            <p class="timeline-detail">
+              Statistical Inference · Machine Learning for Finance · Optimization Theory ·
+              Data Mining · Supervised Machine Learning
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">Aug 2020 – Jul 2025</span>
+              <span class="timeline-location">Eswatini</span>
+            </div>
+            <h3>BSc — Mathematics &amp; Physics</h3>
+            <p class="timeline-org">University of Eswatini (UNESWA)</p>
+            <p class="timeline-detail">
+              Mathematics of Finance · Mathematical Statistics · Computer Programming
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXPERIENCE ── -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience &amp; Leadership</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-accent"></div>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">Apr 2025 – Aug 2025</span>
+              <span class="timeline-location">Eswatini</span>
+            </div>
+            <h3>Academic Tutor</h3>
+            <p class="timeline-org">Brilliant Tutors</p>
+            <ul class="timeline-bullets">
+              <li>Translated complex mathematical concepts for high school students, demonstrating strong communication skills.</li>
+              <li>Developed customised learning strategies and practice materials, improving individual student performance.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-accent"></div>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">2024 – 2025</span>
+              <span class="timeline-location">UNESWA</span>
+            </div>
+            <h3>President — Physics Society</h3>
+            <p class="timeline-org">University of Eswatini</p>
+            <ul class="timeline-bullets">
+              <li>Led academic initiatives and coordinated seminars exploring professional applications of physics.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-accent"></div>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">2023 – 2024</span>
+              <span class="timeline-location">UNESWA</span>
+            </div>
+            <h3>Vice Secretary — Physics Society</h3>
+            <p class="timeline-org">University of Eswatini</p>
+            <ul class="timeline-bullets">
+              <li>Organised workshops and seminars focused on diverse career paths for science students.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AWARDS ── -->
+  <section id="awards">
+    <div class="container">
+      <h2 class="section-title">Awards &amp; Recognition</h2>
+      <div class="awards-grid">
+
+        <div class="award-card">
+          <div class="award-icon">🏆</div>
+          <div class="award-body">
+            <span class="award-date">March 2026</span>
+            <h3>2nd Place — AIMS Innovation Week Hackathon</h3>
+            <p>
+              Led a team to build a business strategy around the "Holaride" project — defining
+              value proposition, target market, and go-to-market strategy. Successfully pitched
+              to investors and business leaders. <strong>$2,000 prize.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="award-card">
+          <div class="award-icon">🎓</div>
+          <div class="award-body">
+            <span class="award-date">April 2026</span>
+            <h3>AIE × DataCamp Scholarship</h3>
+            <p>
+              Selected from a competitive pool to receive a 1-year Premium DataCamp License.
+              Currently completing certification tracks in Power BI, SQL, and advanced
+              Microsoft Excel.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="contact-intro">
+        I'm actively looking for data science and data analytics opportunities.
+        Whether it's a role, a collaboration, or just a chat — feel free to reach out.
+      </p>
+      <div class="contact-cards">
+        <a href="mailto:ayanda.khumalo@aims-cameroon.org" class="contact-card">
+          <div class="contact-icon">✉</div>
+          <span class="contact-label">Email</span>
+          <span class="contact-value">ayanda.khumalo@aims-cameroon.org</span>
+        </a>
+        <a href="https://linkedin.com/in/ayanda-khumalo-7757b627a" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-icon">in</div>
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">ayanda-khumalo-7757b627a</span>
+        </a>
+        <a href="https://github.com/ayandakhumalo-ai" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </div>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">ayandakhumalo-ai</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Designed &amp; built by Ayanda Blessing Khumalo &nbsp;·&nbsp; 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
